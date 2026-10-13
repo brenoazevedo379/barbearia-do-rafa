@@ -1,3 +1,4 @@
+import Financeiro from './Financeiro'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CalendarDays, Download, LogOut, RefreshCw, Trash2, UsersRound, WalletCards } from 'lucide-react'
 import { buscarAgendaAdmin, cancelarAgendamentoAdmin } from './adminApi'
@@ -15,6 +16,7 @@ function dinheiro(valor) {
 function csvCampo(v) { return `"${String(v ?? '').replaceAll('"', '""')}"` }
 
 export default function AdminPanel({ barbers, onLogout }) {
+  const [aba, setAba] = useState('agenda')
   const [dia, setDia] = useState(diaHoje)
   const [lista, setLista] = useState([])
   const [carregando, setCarregando] = useState(true)
@@ -65,6 +67,8 @@ export default function AdminPanel({ barbers, onLogout }) {
       <div className="section-title"><span>PAINEL INTERNO</span><h2>Agenda da barbearia</h2><p>Reservas confirmadas, por profissional.</p></div>
       <button className="admin-exit" onClick={onLogout}><LogOut size={16}/> Sair</button>
     </div>
+    <div className="finance-tabs" role="tablist"><button role="tab" aria-selected={aba==='agenda'} className={aba==='agenda'?'active':''} onClick={()=>setAba('agenda')}>Agenda</button><button role="tab" aria-selected={aba==='financeiro'} className={aba==='financeiro'?'active':''} onClick={()=>setAba('financeiro')}>Financeiro e despesas</button></div>
+    {aba === 'financeiro' ? <Financeiro barbers={barbers}/> : <>
     <div className="admin-toolbar card">
       <label><CalendarDays size={17}/> Data <input aria-label="Data da agenda" type="date" value={dia} onChange={e => setDia(e.target.value)} /></label>
       <div className="admin-toolbar-actions">
@@ -89,6 +93,7 @@ export default function AdminPanel({ barbers, onLogout }) {
           <button title="Cancelar agendamento" aria-label={`Cancelar reserva de ${a.cliente_nome}`} disabled={!!cancelando} onClick={() => cancelar(a)}><Trash2 size={17}/></button>
         </article>)}</div>}
       </div>)}
+    </>}
     </>}
   </section>
 }

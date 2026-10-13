@@ -224,7 +224,7 @@ function App() {
 
   function whatsappLink(booking) {
     const message = [
-      'Olá! Acabei de fazer um agendamento pelo site da Barbearia do Rafa.',
+      'Olá! Acabei de fazer um agendamento pelo site da BETA 7 BARBER.',
       '',
       `Cliente: ${booking.clientName}`,
       `Barbeiro: ${booking.barberName}`,
@@ -241,7 +241,7 @@ function App() {
       <header className="topbar">
         <button className="brand" onClick={resetFlow} aria-label="Ir para início">
           <span className="brand-icon"><Scissors size={20} /></span>
-          <span><strong>Barbearia do Rafa</strong><small>Agendamento online</small></span>
+          <span><strong>BETA 7 BARBER</strong><small>Agendamento online</small></span>
         </button>
         <button className="admin-link" onClick={() => setView(view === 'admin' ? 'booking' : 'admin')}>
           {view === 'admin' ? 'Agendar' : 'Painel'}
@@ -361,7 +361,7 @@ function App() {
         adminAutorizado ? <AdminPanel barbers={barbers} onLogout={fazerLogout} /> :
         <AdminLogin onAuthenticated={() => setAdminAutorizado(true)} />
       )}
-      <footer>Barbearia do Rafa · atendimento com hora marcada</footer>
+      <footer>BETA 7 BARBER · atendimento com hora marcada</footer>
     </main>
   )
 }
