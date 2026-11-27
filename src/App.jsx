@@ -18,7 +18,7 @@ import {
   MessageCircle,
 } from 'lucide-react'
 
-const OPEN_MINUTES = 9 * 60
+const OPEN_MINUTES = 8 * 60
 const CLOSE_MINUTES = 20 * 60
 const SLOT_STEP = 15
 const SHOP_WHATSAPP = import.meta.env.VITE_SHOP_WHATSAPP || '' // somente numero oficial; evite telefone ficticio
@@ -156,6 +156,24 @@ function App() {
   const selectedBarber = barbers.find(b => b.id === barberId)
   const selectedService = services.find(s => s.id === serviceId)
 
+  // A agenda existe independentemente da situação da mensalidade.
+  // Só a confirmação da reserva depende de pagamento/limite do plano.
+  const bloqueioClube = useMemo(() => {
+    if (modalidade !== 'clube' || slotsLoading || slotsError) return ''
+    if (!saldo?.encontrado || !saldo?.plano) return 'Assinatura não localizada. Confira nome e WhatsApp.'
+    if (!saldo.ativo) return 'Assinatura inativa. Entre em contato com a barbearia.'
+    if (!saldo.dias_semana?.includes(diaISO(date))) {
+      return String(saldo.plano).toLowerCase() === 'bronze'
+        ? 'PLANO BRONZE: AGENDAMENTOS SOMENTE SEGUNDA, TERÇA E QUARTA-FEIRA.'
+        : 'O SEU PLANO NÃO PERMITE AGENDAMENTOS NESTE DIA.'
+    }
+    if (saldo.limite !== null && saldo.limite !== undefined && Number(saldo.usados) >= Number(saldo.limite))
+      return 'LIMITE DE CORTES DO MÊS ATINGIDO.'
+    if (!saldo.pago) return 'MENSALIDADE PENDENTE: HORÁRIOS DISPONÍVEIS APENAS PARA CONSULTA. A RESERVA SERÁ LIBERADA APÓS A CONFIRMAÇÃO DO PAGAMENTO.'
+    return ''
+  }, [modalidade, saldo, date, slotsLoading, slotsError])
+  const diaPermitidoClube = modalidade !== 'clube' || (!!saldo?.ativo && !!saldo?.dias_semana?.includes(diaISO(date)) && (saldo.limite === null || saldo.limite === undefined || Number(saldo.usados) < Number(saldo.limite)))
+
   const availableSlots = useMemo(() => {
     if (!selectedBarber || !selectedService || slotsLoading || slotsError) return []
     const slots = []
@@ -167,17 +185,15 @@ function App() {
       const limite=minutesToTime(start+selectedService.duration)
       if (dbHabilitado && !faixasDisponiveis.some(f=>hora>=String(f.hora_inicio).slice(0,5)&&limite<=String(f.hora_fim).slice(0,5))) continue
       if (modalidade==='clube') {
-        if (!saldo?.ativo || !saldo?.pago || (saldo.limite!==null&&Number(saldo.usados)>=saldo.limite)) continue
-        const dia=diaISO(date)
-        if (!saldo.dias_semana?.includes(dia)) continue
-        if (!selectedService?.clubeElegivel) continue
+        // Mensalidade pendente não esconde a agenda: apenas bloqueia a reserva.
+        if (!diaPermitidoClube || !selectedService?.clubeElegivel) continue
       }
       if (!busy.some(a => proposed < new Date(a.fim) && end > new Date(a.inicio))) {
         slots.push(minutesToTime(start))
       }
     }
     return slots
-  }, [selectedBarber, selectedService, busy, date, slotsLoading, slotsError, faixasDisponiveis, modalidade, saldo])
+  }, [selectedBarber, selectedService, busy, date, slotsLoading, slotsError, faixasDisponiveis, modalidade, saldo, diaPermitidoClube])
 
   const slotGroups = useMemo(() => ({
     Manhã: availableSlots.filter((slot) => timeToMinutes(slot) < 12 * 60),
@@ -332,17 +348,19 @@ function App() {
                 <SectionTitle eyebrow="03 / AGENDA" title="Quando fica melhor para você?" subtitle={`${selectedService?.name} · ${selectedService?.duration} min com ${selectedBarber?.name}`} />
                 {modalidade==='clube'&&<p className="beta7-ok">{saldo ? `Plano ${String(saldo.plano||'').toUpperCase()} · ${saldo.limite===null?'Cortes ilimitados':`${saldo.usados} de ${saldo.limite} cortes reservados no mês`} · ${saldo.pago?'Mensalidade confirmada':'Mensalidade pendente'}` : 'Não há assinatura ativa nessa data.'}</p>}
                 <label className="date-field"><CalendarDays size={18}/><span>Data</span><input type="date" min={hojeBahia()} value={date} onChange={(e) => { setDate(e.target.value); setTime('') }}/></label>
+                {bloqueioClube && <div className="beta7-agenda-alert" role="alert"><strong>{bloqueioClube}</strong>{!saldo?.pago && saldo?.encontrado && !bloqueioClube.includes('MENSALIDADE') && <span>Mensalidade ainda não confirmada.</span>}</div>}
                 {slotsLoading && <p className="empty">Consultando horários...</p>}
                 {slotsError && <p role="alert" className="empty">{slotsError}</p>}
-                <div className="slot-sections">
+                {!slotsLoading && !slotsError && diaPermitidoClube && faixasDisponiveis.length === 0 && <p className="beta7-no-schedule" role="status">Este profissional não tem turnos liberados nesta data. Rafael e Danilo dependem de escala; Fabson e Caribé têm horário padrão das 08h às 20h, salvo bloqueio. Escolha outro dia ou profissional.</p>}
+                {diaPermitidoClube && <div className="slot-sections">
                   {Object.entries(slotGroups).map(([label, slots]) => (
                     <div key={label} className="slot-group">
                       <h3>{label}</h3>
-                      {slots.length ? <div className="slot-grid">{slots.map((slot) => <button key={slot} onClick={() => setTime(slot)} className={time === slot ? 'selected' : ''}>{slot}</button>)}</div> : <p className="empty">Sem horários livres.</p>}
+                      {slots.length ? <div className="slot-grid">{slots.map((slot) => <button key={slot} onClick={() => setTime(slot)} className={time === slot ? 'selected' : ''}>{slot}</button>)}</div> : <p className="empty">{faixasDisponiveis.length ? 'Nenhum horário disponível neste período.' : 'Sem turnos abertos neste período.'}</p>}
                     </div>
                   ))}
-                </div>
-                <button className="primary" disabled={!time || slotsLoading || !!slotsError} onClick={() => setStep(4)}>Continuar com {time || 'horário'}</button>
+                </div>}
+                <button className="primary" disabled={!time || slotsLoading || !!slotsError || !!bloqueioClube} onClick={() => setStep(4)}>Continuar com {time || 'horário'}</button>
               </>
             )}
 
