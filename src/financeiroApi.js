@@ -1,3 +1,4 @@
+import {dbHabilitado} from './beta7Api'
 import { supabase } from './supabase'
 
 export function periodoMes(mes) {
@@ -8,10 +9,12 @@ export function periodoMes(mes) {
     fim: `${ano + (numero === 12 ? 1 : 0)}-${String(numero === 12 ? 1 : numero + 1).padStart(2,'0')}-01T00:00:00-03:00`
   }
 }
-export async function buscarFinanceiro(mes) {
+export async function buscarFinanceiro(mes,ids) {
   const {inicio, fim} = periodoMes(mes)
+  let agendaQuery=supabase.from('agendamentos').select(dbHabilitado?'id, barbeiro_id, inicio, status, assinatura_id_beta7, barbeiros(nome), servicos(nome, preco)':'id, barbeiro_id, inicio, status, barbeiros(nome), servicos(nome, preco)').gte('inicio',inicio).lt('inicio',fim).neq('status','cancelado').order('inicio')
+  if(Array.isArray(ids)){if(ids.length)agendaQuery=agendaQuery.in('barbeiro_id',ids);else return {agenda:[],recebimentos:[],despesas:[]}}
   const [agenda, recebimentos, despesas] = await Promise.all([
-    supabase.from('agendamentos').select('id, barbeiro_id, inicio, status, barbeiros(nome), servicos(nome, preco)').gte('inicio',inicio).lt('inicio',fim).neq('status','cancelado').order('inicio'),
+    agendaQuery,
     supabase.from('recebimentos').select('agendamento_id, valor, pago_em').gte('pago_em',inicio).lt('pago_em',fim),
     supabase.from('despesas').select('id, descricao, categoria, tipo, valor, competencia, recorrente, ativo, dia_vencimento').or(`competencia.eq.${mes}-01,recorrente.eq.true`).order('descricao')
   ])
@@ -34,4 +37,10 @@ export async function adicionarDespesa(d) {
 export async function excluirDespesa(id) {
   const {error} = await supabase.from('despesas').delete().eq('id',id)
   if(error) throw error
+}
+
+export async function receitaClubeMensal(mes){
+ if(!dbHabilitado)return 0
+ const {data,error}=await supabase.from('mensalidades_beta7').select('valor,pago_em').eq('competencia',`${mes}-01`);
+ if(error)throw error;return (data||[]).filter(m=>m.pago_em).reduce((n,m)=>n+Number(m.valor),0);
 }

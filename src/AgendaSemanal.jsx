@@ -1,0 +1,11 @@
+import { useEffect, useState } from 'react'
+import { buscarAgendaAdmin } from './adminApi'
+import { hojeBahia } from './beta7Api'
+const dataISO=d=>{const a=new Date(`${d}T12:00:00-03:00`);return a}
+function semana(dia){const d=dataISO(dia);const domingo=d.getUTCDay();const segunda=new Date(d.getTime()-((domingo+6)%7)*86400000);return Array.from({length:7},(_,i)=>new Date(segunda.getTime()+i*86400000).toISOString().slice(0,10))}
+export default function AgendaSemanal({barbers}){
+ const [referencia,setReferencia]=useState(hojeBahia),[dias,setDias]=useState([]),[erro,setErro]=useState(''),[carregando,setCarregando]=useState(true)
+ useEffect(()=>{let live=true;setCarregando(true);setErro('');const fechas=semana(referencia);Promise.all(fechas.map(d=>buscarAgendaAdmin(d,barbers.map(b=>b.id)))).then(rows=>{if(live)setDias(fechas.map((d,i)=>({data:d,agendamentos:rows[i]})))}).catch(e=>{if(live)setErro(e.message)}).finally(()=>{if(live)setCarregando(false)});return()=>{live=false}},[referencia,barbers])
+ function mover(n){const d=dataISO(referencia);d.setUTCDate(d.getUTCDate()+7*n);setReferencia(d.toISOString().slice(0,10))}
+ return <section className="card finance-section"><div className="section-title"><span>VISÃO SEMANAL</span><h2>Próximos atendimentos</h2><p>Resumo dos agendamentos da sua equipe em sete dias.</p></div><div className="beta7-actions"><button className="admin-link" onClick={()=>mover(-1)}>← Semana anterior</button><button className="admin-link" onClick={()=>setReferencia(hojeBahia())}>Semana atual</button><button className="admin-link" onClick={()=>mover(1)}>Próxima semana →</button></div>{erro&&<p className="admin-error">{erro}</p>}{carregando&&<p className="empty">Consultando a semana...</p>}{!carregando&&dias.map(d=><div className="beta7-weekday" key={d.data}><h3>{new Date(`${d.data}T12:00:00-03:00`).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})} · {d.agendamentos.length} cliente(s)</h3>{d.agendamentos.map(a=><p key={a.id}>{new Date(a.inicio).toLocaleTimeString('pt-BR',{timeZone:'America/Bahia',hour:'2-digit',minute:'2-digit'})} · {a.barbeiros?.nome} · {a.cliente_nome} · {a.servicos?.nome}</p>)}{!d.agendamentos.length&&<p className="finance-note">Sem agendamentos.</p>}</div>)}</section>
+}

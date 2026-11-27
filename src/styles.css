@@ -163,3 +163,52 @@ footer { text-align:center; color:#5c5955; font-size:10px; padding:28px 0 4px; }
 .finance-form button{min-height:44px;display:flex;gap:6px;align-items:center;justify-content:center}
 .finance-section .appointment-row{gap:12px}.finance-section .appointment-details{min-width:0;flex:1}
 @media(max-width:540px){.finance-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-barber-grid{grid-template-columns:1fr}}
+
+/* BETA 7 — Clube e melhorias de operação */
+.header-actions { display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end }
+.header-actions .admin-link { white-space:nowrap; }
+.club-wrap { padding-top:38px; }
+.club-head { text-align:center;margin-bottom:26px; }
+.club-head>span { font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:800; }
+.club-head h1 { font-size:clamp(32px,7vw,54px);margin:12px 0 5px;letter-spacing:-.05em; }
+.club-head h1 em { color:var(--gold);font-family:'Playfair Display',serif; }
+.club-head p { color:var(--muted); }
+.club-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px; }
+.club-card { border:1px solid #4b3e2d;border-radius:19px;background:linear-gradient(160deg,#29231e,#141415 60%);padding:22px;display:flex;flex-direction:column;gap:12px; }
+.club-card.prata { border-color:#777d87;background:linear-gradient(160deg,#282a30,#141415 60%); }
+.club-card.ouro { border-color:#d0aa54;background:linear-gradient(160deg,#332a16,#141415 60%); }
+.club-symbol { color:#bd8259; } .club-card.prata .club-symbol { color:#b8c0cc; }.club-card.ouro .club-symbol { color:#f0ce7e; }
+.club-name { font-weight:900;font-size:20px;letter-spacing:.11em; }
+.club-price { display:flex;align-items:baseline;gap:4px;color:#f1d38f; }
+.club-price small { font-size:15px; }.club-price strong { font-size:46px;line-height:1;font-weight:900; }.club-price span { font-size:12px;color:var(--muted); }
+.club-features { border-top:1px solid var(--line);padding-top:8px; }.club-features p { display:flex;align-items:center;gap:8px;font-size:13px; }
+.club-features svg { flex:0 0 auto;color:var(--gold); }.club-description { color:var(--muted);font-size:12px;line-height:1.5;margin:auto 0 0; }
+.club-notice { margin:16px 0 2px;padding:15px;border:1px solid #51462d;background:#1b1914;border-radius:13px;display:flex;gap:11px;color:#d8c39a; }
+.club-notice svg { flex:0 0 auto; }.club-notice p { margin:0;font-size:12px;line-height:1.6; }
+.appointment-whatsapp { display:inline-block;color:#85d6a0;font-size:11px;margin-top:8px;text-decoration:underline; }
+@media(max-width:430px){ .header-actions { gap:3px; }.header-actions .admin-link{padding:8px;font-size:12px} }
+
+/* BETA 7 — Experiência principal e módulo Clube */
+.beta7-home {max-width: 960px;margin: 0 auto;padding: 45px 0 30px;display:flex;flex-direction:column;gap:23px}
+.beta7-home-title{text-align:center;max-width:660px;margin:0 auto}
+.beta7-home-title h1{font-size:clamp(2.3rem,6vw,4.5rem);line-height:1.06;margin:18px 0 12px}
+.beta7-home-title h1 em{color:#e2bd70}
+.beta7-home-title p{color:#b9b6b2;font-size:1.03rem}
+.beta7-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.beta7-choice{display:flex;flex-direction:column;gap:18px;padding:26px}
+.beta7-choice h2{font-size:1.45rem;margin:0}
+.beta7-choice p{color:#b3b1ad;line-height:1.55;margin:0;flex:1}
+.beta7-choice button{margin-top:auto}
+.beta7-join{padding:22px;display:flex;gap:20px;align-items:center;justify-content:space-between}
+.beta7-join h2{font-size:1.2rem;margin:0 0 5px}
+.beta7-join p{color:#b3b1ad;margin:0}
+.beta7-promo{display:block;max-width:780px;width:100%;height:auto;margin:0 auto;border-radius:14px;border:1px solid rgba(219,179,93,.35)}
+.beta7-time-row{display:flex;gap:12px;align-items:end;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #3b3935}
+.beta7-time-row label{display:flex;flex-direction:column;gap:5px;flex:1;min-width:100px}
+.beta7-time-row input{width:100%;background:#232323;color:#fff;padding:10px;border:1px solid #45413c;border-radius:8px}
+.beta7-actions{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:16px}
+.beta7-actions .primary{min-width:180px}
+.beta7-ok{color:#a3e4b2;background:rgba(42,110,54,.15);border:1px solid rgba(42,110,54,.4);padding:12px;border-radius:9px}
+@media(max-width:680px){.beta7-home{padding:25px 0}.beta7-home-grid{grid-template-columns:1fr}.beta7-choice{padding:20px}.beta7-join{flex-direction:column;align-items:stretch}.beta7-home-title h1{font-size:2.5rem}}
+
+.beta7-weekday{padding:12px 0;border-top:1px solid #393632}.beta7-weekday h3{font-size:1rem;margin:5px 0;color:#e5c47e}.beta7-weekday p{margin:6px 0;font-size:.9rem}

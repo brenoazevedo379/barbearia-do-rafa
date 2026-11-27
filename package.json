@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:regras": "node --test testes/testar-regras.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
