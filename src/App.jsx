@@ -351,7 +351,7 @@ function App() {
                 {bloqueioClube && <div className="beta7-agenda-alert" role="alert"><strong>{bloqueioClube}</strong>{!saldo?.pago && saldo?.encontrado && !bloqueioClube.includes('MENSALIDADE') && <span>Mensalidade ainda não confirmada.</span>}</div>}
                 {slotsLoading && <p className="empty">Consultando horários...</p>}
                 {slotsError && <p role="alert" className="empty">{slotsError}</p>}
-                {!slotsLoading && !slotsError && diaPermitidoClube && faixasDisponiveis.length === 0 && <p className="beta7-no-schedule" role="status">Este profissional não tem turnos liberados nesta data. Rafael e Danilo dependem de escala; Fabson e Caribé têm horário padrão das 08h às 20h, salvo bloqueio. Escolha outro dia ou profissional.</p>}
+                {!slotsLoading && !slotsError && diaPermitidoClube && faixasDisponiveis.length === 0 && <p className="beta7-no-schedule" role="status">Este profissional estÃ¡ indisponÃ­vel na data selecionada. Por favor, escolha outra data ou profissional.</p>}
                 {diaPermitidoClube && <div className="slot-sections">
                   {Object.entries(slotGroups).map(([label, slots]) => (
                     <div key={label} className="slot-group">
