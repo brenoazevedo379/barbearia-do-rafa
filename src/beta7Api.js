@@ -13,3 +13,5 @@ export async function consultarClube(nome,whatsapp,data){return result(await sup
 export async function listarAssinantes(mes){return result(await supabase.rpc('beta7_admin_listar_assinantes',{p_competencia:`${mes}-01`}))||[]}
 export async function cadastrarAssinante(nome,whatsapp,plano){return result(await supabase.rpc('beta7_admin_cadastrar_assinante',{p_nome:nome.trim(),p_whatsapp:soDigitos(whatsapp),p_plano:plano}))}
 export async function confirmarMensalidade(clienteId,mes){return result(await supabase.rpc('beta7_admin_confirmar_mensalidade',{p_cliente_id:clienteId,p_competencia:`${mes}-01`}))}
+export async function removerAssinante(clienteId){return result(await supabase.rpc('beta7_admin_remover_assinante',{p_cliente_id:clienteId}))}
+

@@ -22,7 +22,7 @@ export default function Financeiro({barbers}) {
   const carregar=useCallback(async()=>{
     setLoading(true);setErro('')
     try {const [d,clube]=await Promise.all([buscarFinanceiro(mes,barbers.map(b=>b.id)),receitaClubeMensal(mes)]);setDados(d);setReceitaClube(clube)}
-    catch(e){console.error(e);setErro(`Não foi possível carregar o financeiro: ${e.message}`)}
+    catch(e){console.error(e);setErro(`Não foi possível carregar o financeiro: ${e.message}. Verifique se o SQL desta atualização foi executado e se o site recebeu a publicação.`)}
     finally{setLoading(false)}
   },[mes,barbers])
   useEffect(()=>{carregar()},[carregar])
