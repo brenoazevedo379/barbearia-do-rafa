@@ -265,7 +265,7 @@ function App() {
       `Serviço: ${booking.serviceName}`,
       `Data: ${formatDate(booking.date)}`,
       `Horário: ${booking.time}`,
-      `Valor: ${money(booking.price)}`,
+      booking.modalidade === 'clube' ? 'Valor do corte: incluído na assinatura (sem cobrança adicional)' : `Valor: ${money(booking.price)}`,
     ].join('\n')
     return `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`
   }
@@ -334,7 +334,7 @@ function App() {
                   {services.filter(service=>modalidade!=='clube'||service.clubeElegivel).map((service) => (
                     <button key={service.id} className={`service-card ${serviceId === service.id ? 'selected' : ''}`} onClick={() => { setServiceId(service.id); setTime('') }}>
                       <div className="service-main"><strong>{service.name}</strong><span>{service.description}</span></div>
-                      <div className="service-meta"><b>{money(service.price)}</b><small><Clock3 size={14}/>{service.duration} min</small></div>
+                      <div className="service-meta"><b>{modalidade==='clube'?'Incluído no Clube':money(service.price)}</b><small><Clock3 size={14}/>{service.duration} min</small></div>
                     </button>
                   ))}
                 </div>

@@ -41,6 +41,9 @@ export async function excluirDespesa(id) {
 
 export async function receitaClubeMensal(mes){
  if(!dbHabilitado)return 0
- const {data,error}=await supabase.from('mensalidades_beta7').select('valor,pago_em').eq('competencia',`${mes}-01`);
- if(error)throw error;return (data||[]).filter(m=>m.pago_em).reduce((n,m)=>n+Number(m.valor),0);
+ // A tabela de mensalidades é protegida por RLS. O painel recebe apenas
+ // o total agregado, por uma função com verificação de acesso administrativo.
+ const {data,error}=await supabase.rpc('beta7_admin_receita_mensalidades', {p_competencia:`${mes}-01`});
+ if(error)throw error;
+ return Number(data || 0);
 }
