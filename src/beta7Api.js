@@ -15,3 +15,7 @@ export async function cadastrarAssinante(nome,whatsapp,plano){return result(awai
 export async function confirmarMensalidade(clienteId,mes){return result(await supabase.rpc('beta7_admin_confirmar_mensalidade',{p_cliente_id:clienteId,p_competencia:`${mes}-01`}))}
 export async function removerAssinante(clienteId){return result(await supabase.rpc('beta7_admin_remover_assinante',{p_cliente_id:clienteId}))}
 
+
+// Calendario mensal de plantoes policiais (somente administradores autorizados).
+export async function diasPlantaoMes(id, mes) {return result(await supabase.rpc('beta7_admin_dias_plantao_mes', {p_barbeiro_id:id,p_mes:`${mes}-01`}))||[]}
+export async function salvarPlantoesMes(id,mes,dias){return result(await supabase.rpc('beta7_admin_salvar_plantoes_mes',{p_barbeiro_id:id,p_mes:`${mes}-01`,p_dias:dias}))}
