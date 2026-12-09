@@ -139,6 +139,9 @@ function App() {
     return () => { cancelled = true }
   }, [])
 
+  // BETA7_CORRECAO_CONFIRMACAO_V1: contato avulso nao recarrega a agenda.
+  const nomeConsultaClube = modalidade === 'clube' ? name : ''
+  const whatsappConsultaClube = modalidade === 'clube' ? phone : ''
   useEffect(() => {
     if (!barberId || !date) return
     let cancelled = false
@@ -153,7 +156,7 @@ function App() {
       if (!cancelled) setSlotsError('Não foi possível consultar a agenda. Tente novamente.')
     }).finally(() => { if (!cancelled) setSlotsLoading(false) })
     return () => { cancelled = true }
-  }, [barberId, date, modalidade, name, phone])
+  }, [barberId, date, modalidade, nomeConsultaClube, whatsappConsultaClube])
 
   const selectedBarber = barbers.find(b => b.id === barberId)
   const selectedService = services.find(s => s.id === serviceId)
@@ -222,8 +225,16 @@ function App() {
   async function confirmBooking(e) {
     e.preventDefault()
     const digits = phone.replace(/\D/g, '')
-    if (submitting || !name.trim() || digits.length < 10 || digits.length > 13 ||
-        !selectedBarber || !selectedService || !time || slotsLoading || slotsError) return
+    if (submitting) return
+    if (!name.trim() || digits.length < 10 || digits.length > 13) {
+      window.alert('Confira seu nome e WhatsApp com DDD antes de confirmar.')
+      return
+    }
+    if (!selectedBarber || !selectedService || !time || slotsLoading || slotsError) {
+      window.alert('O horario selecionado precisa ser confirmado novamente. Escolha um horario disponivel.')
+      setStep(3)
+      return
+    }
     setSubmitting(true)
     try {
       // O banco calcula a duração e rejeita conflitos concorrentes.
