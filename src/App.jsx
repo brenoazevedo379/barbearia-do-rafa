@@ -21,6 +21,8 @@ import {
 const OPEN_MINUTES = 8 * 60
 const CLOSE_MINUTES = 20 * 60
 const SLOT_STEP = 15
+// BETA7_FASE_TESTE_AGENDAMENTO_V1: clube oculto ate aprovacao do lancamento em 2027.
+const PUBLIC_CLUB_ENABLED = false
 const SHOP_WHATSAPP = import.meta.env.VITE_SHOP_WHATSAPP || '' // somente numero oficial; evite telefone ficticio
 
 function money(value) {
@@ -275,13 +277,32 @@ function App() {
       <header className="topbar">
         <button className="brand" onClick={resetFlow} aria-label="Ir para início">
           <span className="brand-icon"><Scissors size={20} /></span>
-          <span><strong>BETA 7 BARBER</strong><small>Agendamento e Clube BETA 7</small></span>
+          <span><strong>BETA 7 BARBER</strong><small>Agendamento online</small></span>
         </button>
-        <div className="header-actions"><button className="admin-link" onClick={() => setView(view === 'clube' ? 'home' : 'clube')}>{view === 'clube' ? 'Início' : 'Clube'}</button><button className="admin-link" onClick={() => setView(view === 'admin' ? 'home' : 'admin')}>{view === 'admin' ? 'Início' : 'Painel'}</button></div>
+        <div className="header-actions">{PUBLIC_CLUB_ENABLED && <button className="admin-link" onClick={() => setView(view === 'clube' ? 'home' : 'clube')}>{view === 'clube' ? 'Início' : 'Clube'}</button>}<button className="admin-link" onClick={() => setView(view === 'admin' ? 'home' : 'admin')}>{view === 'admin' ? 'Início' : 'Painel'}</button></div>
       </header>
 
-      {view === 'clube' && <ClubePlanos onAgendar={()=>{setModalidade('avulso');setView('booking')}}/>}
-      {view === 'home' && <section className="beta7-home">
+      {PUBLIC_CLUB_ENABLED && view === 'clube' && <ClubePlanos onAgendar={()=>{setModalidade('avulso');setView('booking')}}/>}
+      {!PUBLIC_CLUB_ENABLED && view === 'home' && (
+        <section className="beta7-home">
+          <div className="beta7-home-title">
+            <span className="pill">BETA 7 BARBER</span>
+            <h1>Seu próximo corte <em>começa aqui.</em></h1>
+            <p>Agende seu horário de maneira rápida e prática.</p>
+          </div>
+          <div className="beta7-home-grid" style={{gridTemplateColumns:'minmax(0, 1fr)',maxWidth:760,margin:'0 auto'}}>
+            <article className="card beta7-choice">
+              <h2>Agendamento online</h2>
+              <p>Escolha profissional, serviço, data e horário. Atendimento conforme a disponibilidade de cada barbeiro.</p>
+              <button className="primary" onClick={() => { setModalidade('avulso'); setStep(1); setView('booking') }}>
+                Escolher meu horário
+              </button>
+            </article>
+          </div>
+          <p className="finance-note" style={{textAlign:'center',marginTop:18}}>Selecione um profissional para conferir os horários disponíveis.</p>
+        </section>
+      )}
+      {PUBLIC_CLUB_ENABLED && view === 'home' && <section className="beta7-home">
         <div className="beta7-home-title"><span className="pill">BETA 7 BARBER</span><h1>Seu estilo começa <em>aqui.</em></h1><p>Escolha como deseja reservar seu próximo horário.</p></div>
         {!dbHabilitado && <p className="club-notice" role="status">Versão de teste: as novas tabelas de assinaturas e as agendas dos quatro profissionais ainda não estão ativadas no banco. O botão do Clube permanece protegido para evitar reservas sem validação.</p>}
         <div className="beta7-home-grid">
@@ -291,7 +312,7 @@ function App() {
         <article className="card beta7-join"><div><h2>Conheça o Clube</h2><p>Bronze R$ 100 · Prata R$ 110 · Ouro R$ 145 por mês.</p></div><button className="admin-link" onClick={()=>setView('clube')}>Ver os três planos</button></article>
         <img className="beta7-promo" src="/clube-beta7.jpg" alt="Tabela oficial do Clube BETA 7, com planos Bronze, Prata e Ouro" loading="lazy" />
       </section>}
-      {view === 'membro' && <MembroClube onVoltar={()=>setView('home')} onAgendar={d=>{setModalidade('clube');setName(d.nome);setPhone(d.whatsapp);setView('booking')}}/>}
+      {PUBLIC_CLUB_ENABLED && view === 'membro' && <MembroClube onVoltar={()=>setView('home')} onAgendar={d=>{setModalidade('clube');setName(d.nome);setPhone(d.whatsapp);setView('booking')}}/>}
       {view === 'booking' && (
         <>
           <section className="hero">
