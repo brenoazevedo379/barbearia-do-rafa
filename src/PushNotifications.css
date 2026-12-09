@@ -1,0 +1,7 @@
+.beta7-push-panel{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;background:#181817;border:1px solid #5c4b32;border-radius:14px;padding:14px 16px;margin:0 0 16px;color:#f0e8d8}
+.beta7-push-panel-text{display:flex;flex-direction:column;gap:6px;flex:1 1 240px}
+.beta7-push-panel-text strong{display:flex;align-items:center;gap:8px;font-size:14px}
+.beta7-push-panel-text small{font-size:12px;color:#c5bda9;line-height:1.45}
+.beta7-push-panel button{display:inline-flex;align-items:center;gap:8px;background:#d8b873;color:#221b11;border:0;border-radius:10px;padding:12px 14px;font-weight:700;white-space:nowrap;cursor:pointer}
+.beta7-push-panel button:disabled{opacity:.55;cursor:not-allowed}
+.beta7-push-panel .beta7-push-config{font-size:12px;color:#d9b9a0}

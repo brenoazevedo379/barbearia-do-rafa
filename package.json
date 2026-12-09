@@ -10,13 +10,13 @@
     "test:regras": "node --test testes/testar-regras.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
     "@vitejs/plugin-react": "latest",
-    "vite": "latest",
-    "typescript": "latest",
+    "lucide-react": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "lucide-react": "latest",
-    "@supabase/supabase-js": "^2.57.0"
-  },
-  "devDependencies": {}
+    "typescript": "latest",
+    "vite": "latest",
+    "web-push": "^3.6.7"
+  }
 }

@@ -1,4 +1,5 @@
 import Financeiro from './Financeiro'
+import PushNotifications from './PushNotifications'
 import AgendamentoRapido from './AgendamentoRapido'
 import Disponibilidade from './Disponibilidade'
 import ClientesClube from './ClientesClube'
@@ -87,6 +88,7 @@ export default function AdminPanel({ barbers, onLogout }) {
       <div className="section-title"><span>PAINEL INTERNO</span><h2>Agenda da {equipe==='rafael'?'Equipe Rafael':equipe==='danilo'?'Equipe Danilo':equipe==='tecnico'?'todas as equipes (suporte técnico)':'barbearia'}</h2><p>Reservas confirmadas, por profissional.</p></div>
       <button className="admin-exit" onClick={onLogout}><LogOut size={16}/> Sair</button>
     </div>
+    {/* BETA7_PUSH_NOTIFICACOES_2026 */}<PushNotifications />
     <div className="finance-tabs" role="tablist"><button role="tab" aria-selected={aba==='agenda'} className={aba==='agenda'?'active':''} onClick={()=>setAba('agenda')}>Agenda</button><button role="tab" aria-selected={aba==='semana'} className={aba==='semana'?'active':''} onClick={()=>setAba('semana')}>Semana</button><button role="tab" aria-selected={aba==='rapido'} className={aba==='rapido'?'active':''} onClick={()=>setAba('rapido')}>+ Agendamento rápido</button><button role="tab" aria-selected={aba==='financeiro'} className={aba==='financeiro'?'active':''} onClick={()=>setAba('financeiro')}>Financeiro</button>{dbHabilitado&&<><button role="tab" aria-selected={aba==='disponibilidade'} className={aba==='disponibilidade'?'active':''} onClick={()=>setAba('disponibilidade')}>Minha disponibilidade</button><button role="tab" aria-selected={aba==='clientes'} className={aba==='clientes'?'active':''} onClick={()=>setAba('clientes')}>Clientes e Clube</button></>}</div>
     {perfilErro&&<p className="admin-error" role="alert">{perfilErro}</p>}
     {perfilCarregando&&<p className="empty">Carregando permissões da equipe...</p>}
