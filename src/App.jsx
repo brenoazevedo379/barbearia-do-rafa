@@ -105,6 +105,9 @@ function App() {
   const [slotsLoading, setSlotsLoading] = useState(false)
   const [slotsError, setSlotsError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  // BETA7_CONFIRM_DIAGNOSTICO_V4: sempre informar o que impede a reserva.
+  const [bookingError, setBookingError] = useState('')
+
   const [lastBooking, setLastBooking] = useState(null)
 
   useEffect(() => {
@@ -226,13 +229,25 @@ function App() {
     e.preventDefault()
     const digits = phone.replace(/\D/g, '')
     if (submitting) return
-    if (!name.trim() || digits.length < 10 || digits.length > 13) {
-      window.alert('Confira seu nome e WhatsApp com DDD antes de confirmar.')
+    setBookingError('')
+    if (name.trim().length < 2) {
+      setBookingError('Informe seu nome para confirmar a reserva.')
       return
     }
-    if (!selectedBarber || !selectedService || !time || slotsLoading || slotsError) {
-      window.alert('O horario selecionado precisa ser confirmado novamente. Escolha um horario disponivel.')
-      setStep(3)
+    if (!/^(?:\d{10,11}|55\d{10,11})$/.test(digits)) {
+      setBookingError('Informe seu WhatsApp com DDD (10 ou 11 digitos).')
+      return
+    }
+    if (!selectedBarber || !selectedService || !date || !time) {
+      setBookingError('O horario escolhido nao esta mais selecionado. Volte e escolha um horario.')
+      return
+    }
+    if (slotsLoading) {
+      setBookingError('A agenda ainda esta sendo consultada. Tente confirmar novamente depois de carregar.')
+      return
+    }
+    if (slotsError) {
+      setBookingError('Nao foi possivel consultar a agenda: ' + slotsError)
       return
     }
     setSubmitting(true)
@@ -252,7 +267,7 @@ function App() {
       setView('success')
     } catch (error) {
       console.error(error)
-      alert(error.message || 'Não foi possível confirmar a reserva.')
+      setBookingError('Nao foi possivel salvar a reserva: ' + (error?.message || 'falha de comunicacao com o servidor.'))
       setTime('')
       setStep(3)
       setSlotsLoading(true)
@@ -336,6 +351,7 @@ function App() {
           </section>
 
           <StepBar step={step} />
+          {bookingError && <p role="alert" style={{maxWidth:720,margin:'12px auto',padding:'12px 16px',background:'#38211f',color:'#ffccc6',border:'1px solid #a35346',borderRadius:8,fontWeight:650}}>{bookingError}</p>}
 
           <section className="card main-card">
             {step === 1 && (
@@ -405,10 +421,10 @@ function App() {
                   <div><Scissors size={18}/><span>{selectedService?.name}</span></div>
                   <div><CalendarDays size={18}/><span>{formatDate(date)} · {time}</span></div>
                 </div>
-                <form onSubmit={confirmBooking} className="form">
+                <form noValidate onSubmit={confirmBooking} className="form">
                   <label>Nome<input readOnly={modalidade==='clube'} value={name} onChange={(e) => setName(e.target.value)} placeholder="Seu nome" required /></label>
                   <label>WhatsApp<input readOnly={modalidade==='clube'} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="(71) 99999-9999" inputMode="tel" required /></label>
-                  <button className="primary" type="submit" disabled={submitting || slotsLoading || !!slotsError}>{submitting ? "Confirmando..." : "Confirmar agendamento"}</button>
+                  <button className="primary" type="submit" disabled={submitting}>{submitting ? "Confirmando..." : "Confirmar agendamento"}</button>
                 </form>
               </>
             )}
