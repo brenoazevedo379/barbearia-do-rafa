@@ -1,3 +1,4 @@
+// BETA7_V3_PERMISSOES_RAF_CARIBE_DAN_FABSON
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { BarChart3, Plus, RefreshCw, Trash2 } from 'lucide-react'
 import { buscarFinanceiro, concluirAtendimento, adicionarDespesa, excluirDespesa, resumoClubeMensal, receitaAvulsaMensal, definirSituacaoAtendimento, cancelarReservaAdministrativa } from './financeiroApi'
@@ -6,7 +7,7 @@ import {dbHabilitado} from './beta7Api'
 const moeda = n => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n)||0)
 const mesAtual=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bahia',year:'numeric',month:'2-digit'}).format(new Date()).slice(0,7)
 const hora = v => new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Bahia',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(v))
-export default function Financeiro({barbers}) {
+export default function Financeiro({barbers,equipe}) {
   const [mes,setMes]=useState(mesAtual)
   const [dados,setDados]=useState({agenda:[],recebimentos:[],despesas:[],situacoes:[]})
   const [loading,setLoading]=useState(true)
@@ -25,7 +26,7 @@ export default function Financeiro({barbers}) {
     try {const [d,clube,avulso]=await Promise.all([buscarFinanceiro(mes,barbers.map(b=>b.id)),resumoClubeMensal(mes),receitaAvulsaMensal(mes)]);setDados(d);setClube(clube);setAvulsoRecebido(avulso)}
     catch(e){console.error(e);setErro(`Não foi possível carregar o financeiro: ${e.message}. Verifique se o SQL desta atualização foi executado e se o site recebeu a publicação.`)}
     finally{setLoading(false)}
-  },[mes,barbers])
+  },[mes,barbers,equipe])
   useEffect(()=>{carregar()},[carregar])
   const totaisOrigem=useMemo(()=>({clube:dados.agenda.filter(a=>!!a.assinatura_id_beta7).length,avulso:dados.agenda.filter(a=>!a.assinatura_id_beta7).length}),[dados.agenda])
   const recebidos = useMemo(()=>new Map(dados.recebimentos.map(r=>[r.agendamento_id,r])),[dados.recebimentos])

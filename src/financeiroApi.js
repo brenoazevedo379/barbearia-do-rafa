@@ -46,6 +46,10 @@ export async function excluirDespesa(id) {
 }
 
 export async function receitaClubeMensal(mes){
+ // BETA7_V3_PERMISSOES_RAF_CARIBE_DAN_FABSON
+ const { data: acesso, error: erroAcesso } = await supabase.rpc('beta7_equipe_admin');
+ if (erroAcesso) throw erroAcesso;
+ if (acesso !== 'tecnico') return 0;
  if(!dbHabilitado)return 0
  // A tabela de mensalidades é protegida por RLS. O painel recebe apenas
  // o total agregado, por uma função com verificação de acesso administrativo.

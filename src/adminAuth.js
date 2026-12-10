@@ -10,20 +10,13 @@ export async function entrarAdmin(email, senha) {
   return data
 }
 
+// BETA7_V3_PERMISSOES_RAF_CARIBE_DAN_FABSON
 export async function verificarAdmin() {
-  const { data: usuario, error: erroUsuario } =
-    await supabase.auth.getUser()
-
-  if (erroUsuario || !usuario.user) return false
-
-  const { data, error } = await supabase
-    .from('administradores')
-    .select('usuario_id')
-    .eq('usuario_id', usuario.user.id)
-    .maybeSingle()
-
+  const { data: usuario, error: erroUsuario } = await supabase.auth.getUser()
+  if (erroUsuario || !usuario?.user) return false
+  const { data: equipe, error } = await supabase.rpc('beta7_equipe_admin')
   if (error) throw error
-  return Boolean(data)
+  return ['tecnico','rafael','danilo'].includes(equipe)
 }
 
 export async function sairAdmin() {

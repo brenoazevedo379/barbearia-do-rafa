@@ -4,6 +4,8 @@ import ClubePlanos from './ClubePlanos'
 import MembroClube from './MembroClube'
 import { buscarDisponibilidade, dbHabilitado, consultarClube, hojeBahia } from './beta7Api'
 import AdminPanel from './AdminPanel'
+import PortalBarbeiros from './PortalBarbeiros' // BETA7_GESTAO_RAFA_20261210
+import './beta7NovaGestao.css'
 import { verificarAdmin, sairAdmin } from './adminAuth'
 import { buscarBarbeiros, buscarServicos, buscarHorariosOcupados, criarAgendamento } from './agendaApi'
 import { useEffect, useMemo, useState } from 'react'
@@ -305,7 +307,7 @@ function App() {
           <span className="brand-icon"><Scissors size={20} /></span>
           <span><strong>BETA 7 BARBER</strong><small>Agendamento online</small></span>
         </button>
-        <div className="header-actions">{PUBLIC_CLUB_ENABLED && <button className="admin-link" onClick={() => setView(view === 'clube' ? 'home' : 'clube')}>{view === 'clube' ? 'Início' : 'Clube'}</button>}<button className="admin-link" onClick={() => setView(view === 'admin' ? 'home' : 'admin')}>{view === 'admin' ? 'Início' : 'Painel'}</button></div>
+        <div className="header-actions"><button className="admin-link" onClick={() => setView(view === 'barbeiros' ? 'home' : 'barbeiros')}>{view === 'barbeiros' ? 'Início' : 'Barbeiros'}</button>{PUBLIC_CLUB_ENABLED && <button className="admin-link" onClick={() => setView(view === 'clube' ? 'home' : 'clube')}>{view === 'clube' ? 'Início' : 'Clube'}</button>}<button className="admin-link" onClick={() => setView(view === 'admin' ? 'home' : 'admin')}>{view === 'admin' ? 'Início' : 'Painel'}</button></div>
       </header>
 
       {PUBLIC_CLUB_ENABLED && view === 'clube' && <ClubePlanos onAgendar={()=>{setModalidade('avulso');setView('booking')}}/>}
@@ -451,6 +453,7 @@ function App() {
         </section>
       )}
 
+      {view === 'barbeiros' && <PortalBarbeiros barbers={barbers} />}
       {view === 'admin' && (
         authLoading ? <section className="card main-card"><p>Verificando acesso...</p></section> :
         adminAutorizado ? <AdminPanel barbers={barbers} onLogout={fazerLogout} /> :

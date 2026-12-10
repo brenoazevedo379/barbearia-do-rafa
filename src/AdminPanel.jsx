@@ -1,9 +1,11 @@
+// BETA7_V3_PERMISSOES_RAF_CARIBE_DAN_FABSON
 import Financeiro from './Financeiro'
 import PushNotifications from './PushNotifications'
 import AgendamentoRapido from './AgendamentoRapido'
 import Disponibilidade from './Disponibilidade'
 import ClientesClube from './ClientesClube'
 import AgendaSemanal from './AgendaSemanal'
+import ComandasBeta7 from './ComandasBeta7' // BETA7_GESTAO_RAFA_20261210
 import { perfilEquipe, obterEquipeBarbeiros, dbHabilitado } from './beta7Api'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CalendarDays, Download, LogOut, RefreshCw, Trash2, UsersRound, WalletCards } from 'lucide-react'
@@ -89,10 +91,10 @@ export default function AdminPanel({ barbers, onLogout }) {
       <button className="admin-exit" onClick={onLogout}><LogOut size={16}/> Sair</button>
     </div>
     {/* BETA7_PUSH_NOTIFICACOES_2026 */}<PushNotifications />
-    <div className="finance-tabs" role="tablist"><button role="tab" aria-selected={aba==='agenda'} className={aba==='agenda'?'active':''} onClick={()=>setAba('agenda')}>Agenda</button><button role="tab" aria-selected={aba==='semana'} className={aba==='semana'?'active':''} onClick={()=>setAba('semana')}>Semana</button><button role="tab" aria-selected={aba==='rapido'} className={aba==='rapido'?'active':''} onClick={()=>setAba('rapido')}>+ Agendamento rápido</button><button role="tab" aria-selected={aba==='financeiro'} className={aba==='financeiro'?'active':''} onClick={()=>setAba('financeiro')}>Financeiro</button>{dbHabilitado&&<><button role="tab" aria-selected={aba==='disponibilidade'} className={aba==='disponibilidade'?'active':''} onClick={()=>setAba('disponibilidade')}>Minha disponibilidade</button><button role="tab" aria-selected={aba==='clientes'} className={aba==='clientes'?'active':''} onClick={()=>setAba('clientes')}>Clientes e Clube</button></>}</div>
+    <div className="finance-tabs" role="tablist"><button role="tab" aria-selected={aba==='agenda'} className={aba==='agenda'?'active':''} onClick={()=>setAba('agenda')}>Agenda</button><button role="tab" aria-selected={aba==='semana'} className={aba==='semana'?'active':''} onClick={()=>setAba('semana')}>Semana</button><button role="tab" aria-selected={aba==='rapido'} className={aba==='rapido'?'active':''} onClick={()=>setAba('rapido')}>+ Agendamento rápido</button><button role="tab" aria-selected={aba==='financeiro'} className={aba==='financeiro'?'active':''} onClick={()=>setAba('financeiro')}>Financeiro</button><button role="tab" aria-selected={aba==='comandas'} className={aba==='comandas'?'active':''} onClick={()=>setAba('comandas')}>Comandas</button>{dbHabilitado&&<><button role="tab" aria-selected={aba==='disponibilidade'} className={aba==='disponibilidade'?'active':''} onClick={()=>setAba('disponibilidade')}>Minha disponibilidade</button>{equipe==='tecnico'&&<button role="tab" aria-selected={aba==='clientes'} className={aba==='clientes'?'active':''} onClick={()=>setAba('clientes')}>Clientes e Clube</button>}</>}</div>
     {perfilErro&&<p className="admin-error" role="alert">{perfilErro}</p>}
     {perfilCarregando&&<p className="empty">Carregando permissões da equipe...</p>}
-    {!perfilCarregando&&!perfilErro&&(aba === 'financeiro' ? <Financeiro barbers={barbeirosEquipe}/> : aba === 'rapido' ? <AgendamentoRapido barbers={barbeirosEquipe} onSalvo={()=>{setDia(diaHoje());setAba('agenda');carregar()}}/> : aba === 'semana' ? <AgendaSemanal barbers={barbeirosEquipe}/> : aba === 'disponibilidade' ? <Disponibilidade barbers={barbeirosEquipe}/> : aba==='clientes' ? <ClientesClube/> : <>
+    {!perfilCarregando&&!perfilErro&&(aba === 'comandas' ? <ComandasBeta7 barbers={barbeirosEquipe}/> : aba === 'financeiro' ? <Financeiro barbers={barbeirosEquipe} equipe={equipe}/> : aba === 'rapido' ? <AgendamentoRapido barbers={barbeirosEquipe} onSalvo={()=>{setDia(diaHoje());setAba('agenda');carregar()}}/> : aba === 'semana' ? <AgendaSemanal barbers={barbeirosEquipe}/> : aba === 'disponibilidade' ? <Disponibilidade barbers={barbeirosEquipe}/> : aba==='clientes' && equipe==='tecnico' ? <ClientesClube/> : <>
     <div className="admin-toolbar card">
       <label><CalendarDays size={17}/> Data <input aria-label="Data da agenda" type="date" value={dia} onChange={e => setDia(e.target.value)} /></label>
       <div className="admin-toolbar-actions"><button type="button" onClick={()=>setDia(diaHoje())}>Hoje</button><button type="button" onClick={()=>{const d=new Date(`${dia}T12:00:00-03:00`);d.setDate(d.getDate()+1);setDia(d.toISOString().slice(0,10))}}>Próximo dia</button>

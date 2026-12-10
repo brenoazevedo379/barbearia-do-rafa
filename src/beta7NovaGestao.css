@@ -1,0 +1,30 @@
+/* Ajustes independentes para a nova agenda dos barbeiros e comanda. */
+.beta7-portal-area,.beta7-comandas{max-width:1100px;margin:14px auto 30px;}
+.beta7-portal-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0;}
+.beta7-portal-controls button{min-height:44px;padding:10px 16px;width:auto;white-space:normal;}
+.beta7-portal-controls label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.beta7-portal-controls input,.beta7-comandas input,.beta7-comandas select{max-width:100%;min-width:0;min-height:44px;}
+.beta7-portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.beta7-portal-card{min-width:0;padding:20px;}
+.beta7-portal-card h3{margin:0 0 7px;}
+.beta7-portal-slot{display:grid;grid-template-columns:55px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid rgba(128,128,128,.3);}
+.beta7-portal-slot>div{display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere;}
+.beta7-portal-slot small{opacity:.75;}
+.beta7-comanda-filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0;}
+.beta7-comanda-filtros label,.beta7-comanda-add label,.beta7-comanda-linha label{display:flex;flex-direction:column;gap:7px;min-width:0;}
+.beta7-comanda-linha{display:grid;grid-template-columns:minmax(0,2fr) 70px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(128,128,128,.3);}
+.beta7-comanda-linha button{width:auto;min-width:95px;min-height:42px;padding:8px 12px;white-space:normal;}
+.beta7-comanda-add{display:flex;gap:12px;align-items:end;margin:20px 0;}
+.beta7-comanda-add label{flex:1;}
+.beta7-comanda-add button{min-height:44px;}
+.beta7-comanda-total{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:20px 0;border-top:1px solid rgba(128,128,128,.3);}
+.beta7-comanda-total strong{font-size:24px;white-space:nowrap;}
+@media(max-width:680px){
+ .beta7-portal-grid,.beta7-comanda-filtros{grid-template-columns:1fr;}
+ .beta7-portal-card{padding:14px;}
+ .beta7-comanda-linha{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+ .beta7-comanda-linha strong{grid-column:1/-1;}
+ .beta7-comanda-linha button{grid-column:1/-1;justify-self:start;}
+ .beta7-comanda-add{flex-direction:column;align-items:stretch;}
+ .beta7-portal-controls button{flex:1 1 140px;}
+}
