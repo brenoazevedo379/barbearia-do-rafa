@@ -5,3 +5,40 @@
 .beta7-push-panel button{display:inline-flex;align-items:center;gap:8px;background:#d8b873;color:#221b11;border:0;border-radius:10px;padding:12px 14px;font-weight:700;white-space:nowrap;cursor:pointer}
 .beta7-push-panel button:disabled{opacity:.55;cursor:not-allowed}
 .beta7-push-panel .beta7-push-config{font-size:12px;color:#d9b9a0}
+
+/* BETA7_PAINEL_MOBILE_20261210: cartao de avisos ocupa a largura do celular. */
+@media (max-width: 680px) {
+  .beta7-push-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 15px;
+    margin: 12px 0 16px;
+    border-radius: 16px;
+  }
+  .beta7-push-panel-text {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 8px;
+  }
+  .beta7-push-panel-text strong {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .beta7-push-panel-text small {
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .beta7-push-panel button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    font-size: 14px;
+    white-space: normal;
+  }
+}

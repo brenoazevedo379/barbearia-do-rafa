@@ -218,3 +218,198 @@ footer { text-align:center; color:#5c5955; font-size:10px; padding:28px 0 4px; }
 .beta7-agenda-alert strong { display: block; font-weight: 900; font-size: clamp(16px, 3.6vw, 21px); letter-spacing: .015em; }
 .beta7-agenda-alert span { font-size: 14px; }
 .beta7-no-schedule { padding: 16px; border: 1px solid #655132; background: #241e16; border-radius: 10px; color: #f2d6a4; line-height: 1.5; }
+
+/* BETA7_PAINEL_MOBILE_20261210: painel legivel e botoes sem quebra vertical. */
+.admin-wrap .appointment-row .appointment-details button.admin-link {
+  width: auto !important;
+  height: auto !important;
+  min-width: 116px;
+  min-height: 42px;
+  padding: 10px 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0 0;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+  writing-mode: horizontal-tb;
+  line-height: 1.25;
+  border-radius: 11px;
+}
+.admin-wrap .appointment-row > button:last-child {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  flex-shrink: 0;
+}
+.admin-wrap .appointment-row .appointment-details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.admin-wrap .appointment-whatsapp {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.5;
+  padding: 5px 0;
+  font-size: 12px;
+}
+
+@media (max-width: 680px) {
+  .app-shell {
+    max-width: 100%;
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+  .admin-wrap {
+    padding-top: 12px;
+    padding-bottom: 28px;
+  }
+  .admin-wrap .admin-header {
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .admin-wrap .admin-header .section-title {
+    min-width: 0;
+    flex: 1 1 210px;
+  }
+  .admin-wrap .admin-header .section-title h2 {
+    font-size: clamp(21px, 5.5vw, 28px);
+    line-height: 1.2;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .admin-wrap .admin-header .section-title p {
+    margin-bottom: 0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .admin-wrap .admin-exit {
+    min-height: 42px;
+    align-self: flex-start;
+    white-space: nowrap;
+  }
+  .admin-wrap .finance-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin: 16px 0;
+  }
+  .admin-wrap .finance-tabs button {
+    min-width: 0;
+    width: 100%;
+    min-height: 49px;
+    padding: 10px 8px;
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  .admin-wrap .admin-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+  }
+  .admin-wrap .admin-toolbar label {
+    min-width: 0 !important;
+    width: 100%;
+    grid-template-columns: auto auto minmax(0,1fr);
+    font-size: 13px;
+  }
+  .admin-wrap .admin-toolbar label input {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .admin-wrap .admin-toolbar-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .admin-wrap .admin-toolbar-actions button {
+    width: 100%;
+    min-height: 45px;
+    min-width: 0;
+    padding: 9px 7px;
+    font-size: 13px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .admin-wrap .stats,
+  .admin-wrap .finance-kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 10px;
+  }
+  .admin-wrap .stat {
+    min-width: 0;
+    padding: 14px;
+  }
+  .admin-wrap .stat span {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+  .admin-wrap .barber-agenda {
+    padding: 13px;
+    border-radius: 17px;
+    margin-bottom: 11px;
+  }
+  .admin-wrap .agenda-head {
+    gap: 11px;
+    padding-bottom: 13px;
+  }
+  .admin-wrap .agenda-head strong { font-size: 15px; }
+  .admin-wrap .appointment-row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 42px;
+    align-items: start;
+    gap: 9px;
+    padding: 15px 0;
+  }
+  .admin-wrap .appointment-row time {
+    padding-top: 7px;
+    font-size: 13px;
+  }
+  .admin-wrap .appointment-row .appointment-details strong {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .admin-wrap .appointment-row .appointment-details span,
+  .admin-wrap .appointment-row .appointment-details small {
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .admin-wrap .appointment-row .appointment-details button.admin-link {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 10px 12px;
+  }
+  .admin-wrap .appointment-row > button:last-child {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 370px) {
+  .app-shell { padding-left: 10px; padding-right: 10px; }
+  .admin-wrap .barber-agenda { padding: 10px; }
+  .admin-wrap .appointment-row {
+    grid-template-columns: 42px minmax(0,1fr) 38px;
+    gap: 7px;
+  }
+  .admin-wrap .appointment-row > button:last-child {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+  .admin-wrap .appointment-row .appointment-details button.admin-link {
+    min-width: 0;
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+}
