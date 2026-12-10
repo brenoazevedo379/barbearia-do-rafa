@@ -86,7 +86,8 @@ function StepBar({ step }) {
 }
 
 function App() {
-  const [view, setView] = useState('home')
+  const [view, setView] = useState(() => new URLSearchParams(window.location.search).has('beta7_senha') ? 'admin' : 'home')
+  const [forcarSenha, setForcarSenha] = useState(() => new URLSearchParams(window.location.search).has('beta7_senha'))
   const [modalidade,setModalidade]=useState('avulso')
   const [faixasDisponiveis,setFaixasDisponiveis]=useState([])
   const [saldo,setSaldo]=useState(null)
@@ -455,6 +456,7 @@ function App() {
 
       {view === 'barbeiros' && <PortalBarbeiros barbers={barbers} />}
       {view === 'admin' && (
+        forcarSenha ? <AdminLogin forceNewPassword onAuthenticated={() => { setForcarSenha(false); setAdminAutorizado(true) }} /> :
         authLoading ? <section className="card main-card"><p>Verificando acesso...</p></section> :
         adminAutorizado ? <AdminPanel barbers={barbers} onLogout={fazerLogout} /> :
         <AdminLogin onAuthenticated={() => setAdminAutorizado(true)} />
